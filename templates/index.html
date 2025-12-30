@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Resume Screening</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: #ffffff;
+            width: 800px;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #777;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        label {
+            font-weight: 600;
+            color: #444;
+        }
+
+        input[type="file"],
+        textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 8px;
+            margin-bottom: 20px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-family: inherit;
+        }
+
+        textarea {
+            resize: none;
+        }
+
+        button {
+            width: 100%;
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #5a67d8;
+        }
+
+        .result {
+            margin-top: 30px;
+        }
+
+        .card {
+            background: #f9fafc;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .match {
+            font-size: 22px;
+            font-weight: 600;
+            color: #667eea;
+            text-align: center;
+        }
+
+        .skills span {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin: 5px;
+        }
+
+        .missing span {
+            background: #e53e3e;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 12px;
+            color: #777;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>AI Resume Screening</h1>
+    <p class="subtitle">AI-Based Resume Screening & Skill Gap Analyzer</p>
+
+    <form method="POST" action="/result" enctype="multipart/form-data">
+
+
+        <label>Upload Resume (PDF)</label>
+        <input type="file" name="resume" required>
+
+        <label>Job Description</label>
+        <textarea name="job_desc" rows="6" placeholder="Paste job description here..." required></textarea>
+
+        <button type="submit">Analyze Resume</button>
+    </form>
+
+    {% if match %}
+    <div class="result">
+        <div class="card">
+            <p class="match">Match Percentage: {{ match }}%</p>
+        </div>
+
+        <div class="card">
+            <h3>Skills Found</h3>
+            <div class="skills">
+                {% for skill in resume_skills %}
+                    <span>{{ skill }}</span>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Missing Skills</h3>
+            <div class="skills missing">
+                {% for skill in missing_skills %}
+                    <span>{{ skill }}</span>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <footer>
+        © 2025 AI Resume Screening System
+    </footer>
+</div>
+
+</body>
+</html>

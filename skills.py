@@ -1,0 +1,23 @@
+SKILLS = [
+    "python",
+    "java",
+    "c",
+    "c++",
+    "machine learning",
+    "deep learning",
+    "data science",
+    "artificial intelligence",
+    "sql",
+    "mysql",
+    "flask",
+    "django",
+    "tensorflow",
+    "pytorch",
+    "pandas",
+    "numpy",
+    "nlp",
+    "computer vision",
+    "html",
+    "css",
+    "javascript"
+]

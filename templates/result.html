@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Resume Analysis Result</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #43cea2, #185a9d);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: #ffffff;
+            width: 900px;
+            padding: 30px;
+            border-radius: 14px;
+            box-shadow: 0 20px 45px rgba(0,0,0,0.25);
+        }
+
+        h1 {
+            text-align: center;
+            color: #185a9d;
+            margin-bottom: 20px;
+        }
+
+        .match-box {
+            background: #185a9d;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            border-radius: 10px;
+            font-size: 26px;
+            font-weight: 600;
+            margin-bottom: 30px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+        }
+
+        table th, table td {
+            padding: 14px;
+            text-align: left;
+        }
+
+        table th {
+            background: #f1f5f9;
+            color: #333;
+        }
+
+        table tr:nth-child(even) {
+            background: #f9fafc;
+        }
+
+        .skills span {
+            display: inline-block;
+            padding: 6px 12px;
+            margin: 5px;
+            border-radius: 20px;
+            font-size: 12px;
+            color: white;
+        }
+
+        .found span {
+            background: #38a169;
+        }
+
+        .missing span {
+            background: #e53e3e;
+        }
+
+        .back {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .back a {
+            text-decoration: none;
+            background: #185a9d;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Resume Analysis Report</h1>
+
+    <div class="match-box">
+        Match Percentage: {{ match }}%
+    </div>
+
+    <table border="1">
+        <tr>
+            <th>Category</th>
+            <th>Details</th>
+        </tr>
+        <tr>
+            <td><b>Skills Found</b></td>
+            <td class="skills found">
+                {% for skill in resume_skills %}
+                    <span>{{ skill }}</span>
+                {% endfor %}
+            </td>
+        </tr>
+        <tr>
+            <td><b>Missing Skills</b></td>
+            <td class="skills missing">
+                {% for skill in missing_skills %}
+                    <span>{{ skill }}</span>
+                {% endfor %}
+            </td>
+        </tr>
+    </table>
+
+    <div class="back">
+        <a href="/">Analyze Another Resume</a>
+    </div>
+
+</div>
+
+</body>
+</html>
