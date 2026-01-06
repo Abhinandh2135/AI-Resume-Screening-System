@@ -115,14 +115,35 @@
                 {% endfor %}
             </td>
         </tr>
-        <tr>
-            <td><b>Missing Skills</b></td>
-            <td class="skills missing">
+        <table>
+    <tr>
+        <th>Category</th>
+        <th>Details</th>
+    </tr>
+
+    <tr>
+        <td><b>Skills Found</b></td>
+        <td class="skills found">
+            {% for skill in resume_skills %}
+                <span>{{ skill }}</span>
+            {% endfor %}
+        </td>
+    </tr>
+
+    <tr>
+        <td><b>Missing Skills</b></td>
+        <td class="skills missing">
+            {% if missing_skills %}
                 {% for skill in missing_skills %}
                     <span>{{ skill }}</span>
                 {% endfor %}
-            </td>
-        </tr>
+            {% else %}
+                <span class="no-missing">No missing skills 🎉</span>
+            {% endif %}
+        </td>
+    </tr>
+</table>
+
     </table>
 
     <div class="back">
